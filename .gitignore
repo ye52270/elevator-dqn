@@ -33,6 +33,10 @@ env/
 *.csv
 *.log
 
+# README figures that should be visible on GitHub.
+!docs/images/
+!docs/images/*.png
+
 # Keep the results directory structure, but ignore generated experiment files.
 results/**
 !results/

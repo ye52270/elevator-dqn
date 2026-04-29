@@ -1,0 +1,44 @@
+# macOS
+.DS_Store
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment files
+.env
+.env.*
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Training artifacts and generated outputs
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.csv
+*.log
+
+# Keep the results directory structure, but ignore generated experiment files.
+results/**
+!results/
+!results/.gitkeep
+
+# Build and packaging outputs
+build/
+dist/
+*.egg-info/

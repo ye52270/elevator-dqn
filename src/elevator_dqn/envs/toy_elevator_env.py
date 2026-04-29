@@ -44,12 +44,6 @@ class ToyElevatorMetrics:
     DQN 학습 reward만으로는 정책의 품질을 설명하기 어렵기 때문에,
     평균 대기 시간, 처리 승객 수, invalid action 수 같은 운영 지표를
     환경 단계에서 함께 기록한다.
-
-    얼마나 잘 운행했는지
-    얼마나 비효율적으로 움직였는지
-    승객을 얼마나 처리했는지
-    대기시간이 얼마나 됐는지 등을 계속 기록하는 클래스
-
     """
 
     episode_reward: float = 0.0  # 한 episode 동안 누적된 reward 합계.
@@ -146,19 +140,15 @@ class ToyElevatorEnv(gym.Env):
 
         self.action_space = spaces.Discrete(3)
         self.observation_space = spaces.Box(
-            # observation 각 칸의 최소값이다.
-            # 5층 기본 환경 예: [call1=0, call2=0, call3=0, call4=0, position=0, velocity=-1, occupancy=0]
+            # 5층 예: [call1, call2, call3, call4, position, velocity, occupancy]
             low=np.array([0.0] * (num_floors - 1) + [0.0, -1.0, 0.0], dtype=np.float32),
-
-            # observation 각 칸의 최대값이다.
-            # 5층 기본 환경 예: [call1=1, call2=1, call3=1, call4=1, position=1, velocity=1, occupancy=1]
             high=np.array([1.0] * (num_floors - 1) + [1.0, 1.0, 1.0], dtype=np.float32),
             dtype=np.float32,
         )
 
-        self.current_step = 0  # 현재 episode에서 몇 step이 진행됐는지 기록.
-        self.elevator_position = 0  # 현재 엘리베이터 층 위치. 기본 시작은 0층.
-        self.elevator_velocity = 0  # 현재 이동 방향. -1=하강, 0=정지, 1=상승.
+        self.current_step = 0  # 현재 episode에서 진행된 step 수.
+        self.elevator_position = 0  # 현재 엘리베이터 층. 기본 시작은 0층.
+        self.elevator_velocity = 0  # -1=하강, 0=정지, 1=상승.
         self.waiting_passengers = np.zeros(self.num_floors, dtype=np.int64)  # 층별 대기 승객 수.
         self.waiting_queues: list[list[int]] = [[] for _ in range(self.num_floors)]  # 층별 승객 대기시간 큐.
         self.onboard_wait_times: list[int] = []  # 탑승객들이 타기 전까지 기다린 시간 목록.

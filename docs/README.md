@@ -21,16 +21,15 @@
 5. `04_visualization_plan.md`
    - 학습 곡선, baseline 비교 그래프, 텍스트 replay, trajectory plot의 우선순위를 정의한다.
 
-## AGENTS.md와의 관계
+## 문서와 구현의 관계
 
-루트의 `AGENTS.md`는 프로젝트 운영 원칙이다. 이 폴더의 문서들은 그 원칙을 실제 구현 가능한 명세로 구체화한다.
+이 폴더의 문서는 README보다 더 자세한 설계 기록이다. README가 교수님과 팀원이
+처음 읽는 요약 문서라면, `docs/`는 구현 의사결정과 단계별 확장 계획을 남기는
+작업 문서다.
 
 관계는 다음과 같다.
 
 ```text
-AGENTS.md
-  -> 전체 작업 원칙, 변경 규칙, 고도화 순서
-
 docs/00_project_overview.md
   -> 프로젝트 목표와 단계별 범위
 
@@ -46,4 +45,3 @@ docs/03_harness_design.md
 docs/04_visualization_plan.md
   -> 결과 시각화 명세
 ```
-

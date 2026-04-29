@@ -41,7 +41,7 @@ t=014 | action=move_up | reward=-3
 4F | waiting=1 |
 3F | waiting=0 |
 2F | waiting=1 |
-1F | waiting=0 | E(occ=2, dir=up)
+1F | waiting=0 | E(occ=2, dir=+1)
 0F | waiting=0 |
 ```
 

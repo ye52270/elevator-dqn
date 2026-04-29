@@ -15,6 +15,7 @@ from elevator_dqn.agents.dqn_agent import QNetwork
 from elevator_dqn.baselines.nearest_call_policy import NearestCallPolicy
 from elevator_dqn.baselines.random_policy import RandomPolicy
 from elevator_dqn.envs.toy_elevator_env import ToyElevatorEnv
+from elevator_dqn.harness.env_factory import make_toy_env
 
 
 PolicyFn = Callable[[np.ndarray, dict, ToyElevatorEnv], int]
@@ -35,20 +36,6 @@ class EpisodeResult:
     movement_count: int
     invalid_actions: int
     empty_service_stops: int
-
-
-def make_env(args: argparse.Namespace, render_mode: str | None = None) -> ToyElevatorEnv:
-    """Create a ToyElevatorEnv from CLI arguments."""
-
-    return ToyElevatorEnv(
-        num_floors=args.num_floors,
-        capacity=args.capacity,
-        passenger_spawn_prob=args.passenger_spawn_prob,
-        max_steps=args.max_steps,
-        destination_floor=args.destination_floor,
-        render_mode=render_mode,
-        seed=args.seed,
-    )
 
 
 def run_episode(
@@ -194,12 +181,12 @@ def main() -> None:
     """Run the evaluation CLI."""
 
     args = parse_args()
-    probe_env = make_env(args)
+    probe_env = make_toy_env(args)
     policy_name, policy = build_policy(args, probe_env)
     probe_env.close()
 
     results = evaluate_policy(
-        env_factory=lambda: make_env(args, render_mode="ansi" if args.render_replay else None),
+        env_factory=lambda: make_toy_env(args, render_mode="ansi" if args.render_replay else None),
         policy=policy,
         policy_name=policy_name,
         episodes=args.episodes,

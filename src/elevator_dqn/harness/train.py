@@ -21,20 +21,8 @@ from elevator_dqn.agents.dqn_agent import (
     select_action,
 )
 from elevator_dqn.envs.toy_elevator_env import ToyElevatorEnv
+from elevator_dqn.harness.env_factory import make_toy_env
 from elevator_dqn.harness.evaluate import evaluate_policy, summarize_results, write_results_csv
-
-
-def make_env(args: argparse.Namespace) -> ToyElevatorEnv:
-    """Create a ToyElevatorEnv from training CLI arguments."""
-
-    return ToyElevatorEnv(
-        num_floors=args.num_floors,
-        capacity=args.capacity,
-        passenger_spawn_prob=args.passenger_spawn_prob,
-        max_steps=args.max_steps,
-        destination_floor=args.destination_floor,
-        seed=args.seed,
-    )
 
 
 def make_hyperparameters(args: argparse.Namespace) -> DQNHyperparameters:
@@ -103,7 +91,7 @@ def train_dqn(args: argparse.Namespace) -> tuple[QNetwork, list[dict[str, float 
 
     params = make_hyperparameters(args)
     device = resolve_device(args.device)
-    env = make_env(args)
+    env = make_toy_env(args)
     observation_dim = env.observation_space.shape[0]  # Number of state features.
     action_count = env.action_space.n  # Number of discrete elevator actions.
 
@@ -220,10 +208,6 @@ def main() -> None:
     write_train_metrics(train_metrics_path, train_rows)
     save_reward_plot(reward_plot_path, [float(row["reward"]) for row in train_rows])
 
-    eval_env_probe = make_env(args)
-    eval_action_count = eval_env_probe.action_space.n  # Needed by the greedy policy closure.
-    eval_env_probe.close()
-
     def greedy_policy(observation: np.ndarray, info: dict, env: ToyElevatorEnv) -> int:
         """Select the highest-Q action from the trained network."""
 
@@ -232,10 +216,10 @@ def main() -> None:
         with torch.no_grad():
             obs_tensor = torch.tensor(observation, dtype=torch.float32, device=device).unsqueeze(0)
             q_values = q_network(obs_tensor)
-            return int(q_values[:, :eval_action_count].argmax(dim=1).item())
+            return int(q_values.argmax(dim=1).item())
 
     eval_results = evaluate_policy(
-        env_factory=lambda: make_env(args),
+        env_factory=lambda: make_toy_env(args),
         policy=greedy_policy,
         policy_name="dqn",
         episodes=args.eval_episodes,

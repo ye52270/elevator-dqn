@@ -192,7 +192,7 @@ elevator_dqn/
       agents/     DQN 네트워크, replay buffer, 학습 함수
       baselines/  random, nearest-call baseline policy
       envs/       ToyElevatorEnv
-      harness/    train/evaluate 실행 로직
+      harness/    환경 생성, train/evaluate 실행 로직
   tests/          환경과 policy 단위 테스트
 ```
 
